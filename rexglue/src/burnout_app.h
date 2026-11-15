@@ -42,7 +42,10 @@ class BurnoutApp : public rex::ReXApp {
   // No arguments on the console: the disc's files and the saves have one place.
   void OnConfigurePaths(rex::PathConfig& paths) override {
     if (paths.game_data_root.empty()) {
-      paths.game_data_root = "/data/xerenge/game";
+      // An image that carries the disc's files has them in /app0/game (read
+      // only); without them, the player's copy in /data.
+      std::error_code ec;
+      paths.game_data_root = std::filesystem::exists("/app0/game/default.xex", ec) ? "/app0/game" : "/data/xerenge/game";
     }
     // The mods, the language and xerenge.conf find the game by the cvar, as the
     // other platforms' --game_data_root sets it; OnPreSetup comes after this.

@@ -263,8 +263,19 @@ std::string MadeFont(const Mod& mod, const std::string& game_file) {
       return {};
     }
     std::filesystem::create_directories(made.parent_path(), ec);
-    std::ofstream(made, std::ios::binary).write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
-    REXLOG_INFO("mods: {}: {} made of {} ({} bytes)", mod.folder, name, source, out.size());
+    std::ofstream file(made, std::ios::binary);
+    file.write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
+    file.close();
+    if (file.fail()) {
+      // A read-only copy (a PS5 image's /app0) carries the fonts made already.
+      if (!std::filesystem::exists(made, ec)) {
+        REXLOG_WARN("mods: {}: {} could not be written to {}", mod.folder, name, made.string());
+        return {};
+      }
+      REXLOG_INFO("mods: {}: {} as made before ({} is read-only)", mod.folder, name, made.parent_path().string());
+    } else {
+      REXLOG_INFO("mods: {}: {} made of {} ({} bytes)", mod.folder, name, source, out.size());
+    }
   }
   return std::filesystem::relative(made, root, ec).generic_string();
 }

@@ -38,6 +38,10 @@ namespace {
 // --- xerenge.conf ----------------------------------------------------------
 
 std::filesystem::path ConfPath() {
+#ifdef XERENGE_PS5
+  // The game's files may be in the read-only /app0: the settings stay in /data.
+  return "/data/xerenge/xerenge.conf";
+#endif
   const std::string root = REXCVAR_GET(game_data_root);
   if (root.empty()) {
     return {};
