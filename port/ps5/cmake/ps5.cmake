@@ -27,6 +27,9 @@ set(CMAKE_ASM_COMPILER_TARGET x86_64-sie-ps5)
 # Zen 2 (the PS5's CPU); emulated TLS (the PS5 ABI); no stack protector or
 # PLT (the payload SDK's runtime has neither).
 set(XERENGE_PS5_FLAGS "-march=znver2 -femulated-tls -fno-stack-protector -fno-plt -fdenormal-fp-math=ieee -fvisibility-nodllstorageclass=default -D__PROSPERO__=1 -DXERENGE_PS5=1")
+# __FILE__ relative to the checkout: no host paths in eboot.bin.
+get_filename_component(XERENGE_PS5_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+string(APPEND XERENGE_PS5_FLAGS " -ffile-prefix-map=${XERENGE_PS5_ROOT}/=")
 set(CMAKE_C_FLAGS_INIT "-isystem ${PS5_PAYLOAD_SDK}/target/include ${XERENGE_PS5_FLAGS}")
 set(CMAKE_ASM_FLAGS_INIT "-isystem ${PS5_PAYLOAD_SDK}/target/include ${XERENGE_PS5_FLAGS}")
 # libc++ 18 keeps std::jthread and std::stop_token behind -fexperimental-library;
