@@ -21,6 +21,7 @@
 #include <unwind.h>
 
 extern "C" int sceKernelDebugOutText(int channel, const char* text);
+extern "C" int sceSystemServiceHideSplashScreen(void);
 
 namespace
 {
@@ -101,6 +102,10 @@ namespace ps5::startup
         std::fprintf(stderr, "[ps5] stat of a relative path: %d (%s)\n", relativeResult,
                      relativeResult ? std::strerror(errno) : "ok");
         FindCode();
+
+        // A title with a pic0 in sce_sys starts behind it, and the system keeps
+        // it over the video until the title says so.
+        sceSystemServiceHideSplashScreen();
 
         // The offscreen driver with the VideoOut WSI; a hint, not setenv.
         SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "offscreen");
