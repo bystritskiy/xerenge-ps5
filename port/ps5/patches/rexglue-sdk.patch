@@ -1199,23 +1199,24 @@ index 375859f..9381e58 100644
  #else
    pthread_setname_np(pthread_self(), std::string(name).c_str());
 diff --git a/src/input/sdl/sdl_input_driver.cpp b/src/input/sdl/sdl_input_driver.cpp
-index 181ddd8..21e8aa0 100644
+index 181ddd8..0251671 100644
 --- a/src/input/sdl/sdl_input_driver.cpp
 +++ b/src/input/sdl/sdl_input_driver.cpp
-@@ -25,6 +25,12 @@
+@@ -25,6 +25,13 @@
  REXCVAR_DEFINE_STRING(hid_mappings_file, "gamecontrollerdb.txt", "Input",
                        "Path to SDL gamecontroller mappings file");
  
 +#if REX_PLATFORM_PS5
 +namespace ps5::pad {
 +void Attach();
++void Poll();
 +}
 +#endif
 +
  namespace rex::input::sdl {
  
  namespace {
-@@ -96,11 +102,18 @@ void SDLInputDriver::OnWindowAvailable(rex::ui::Window* window) {
+@@ -96,11 +103,18 @@ void SDLInputDriver::OnWindowAvailable(rex::ui::Window* window) {
          return;
        }
        SDL_Gamepad_initialized_ = true;
@@ -1235,6 +1236,17 @@ index 181ddd8..21e8aa0 100644
            REXLOG_WARN("SDL GameControllerDB: file '{}' does not exist.",
                        REXCVAR_GET(hid_mappings_file));
          } else {
+@@ -698,6 +712,10 @@ void SDLInputDriver::QueueControllerUpdate() {
+   if (!is_queued) {
+     sdl_pumpevents_last_ns_.store(now, std::memory_order_relaxed);
+     attached_window_->app_context().CallInUIThread([this]() {
++#if REX_PLATFORM_PS5
++      // Player 2's DualSense comes and goes as a virtual gamepad.
++      ps5::pad::Poll();
++#endif
+       SDL_PumpEvents();
+       sdl_pumpevents_queued_ = false;
+     });
 diff --git a/src/kernel/xam/xam_net.cpp b/src/kernel/xam/xam_net.cpp
 index acd9235..aa24326 100644
 --- a/src/kernel/xam/xam_net.cpp

@@ -4,10 +4,14 @@
 
 namespace ps5::pad
 {
-    // Attaches the DualSense as an SDL virtual gamepad (after SDL's gamepad
-    // subsystem is up: SDLInputDriver::Setup).
+    // Attaches player 1's DualSense as an SDL virtual gamepad (after SDL's
+    // gamepad subsystem is up: SDLInputDriver::OnWindowAvailable).
     void Attach();
-    // Stops the motors and closes the pad.
+    // Once a second, the signed-in users: player 2's DualSense attached while
+    // its pad is on, detached when it goes. On the thread that pumps SDL's
+    // events (SDLInputDriver::QueueControllerUpdate).
+    void Poll();
+    // Stops the motors and closes the pads.
     void Shutdown();
 }
 

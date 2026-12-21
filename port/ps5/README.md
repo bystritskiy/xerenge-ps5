@@ -66,7 +66,8 @@ is chosen in **Driver Details > Settings > LANGUAGE**.
 
 The DualSense plays as the Xbox 360 pad, with PlayStation button icons in the
 game's prompts (Settings > DEBUG > BUTTON ICONS switches back to the game's
-own); OPTIONS is the Xbox's START. The game's menus, races, Crash mode and
+own); OPTIONS is the Xbox's START. A second DualSense, signed in as another
+PS5 user (a guest will do), is player 2 for split screen. The game's menus, races, Crash mode and
 replays are those of the PC and Mac builds; their settings are under **Driver
 Details > Settings** (GRAPHICS, HACKS, DEBUG).
 

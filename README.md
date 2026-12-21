@@ -82,6 +82,9 @@ The DualSense follows the Xbox 360 controller layout by button position.
 PlayStation button icons are enabled in the game. **Settings → DEBUG → BUTTON ICONS**
 switches back to the original icons.
 
+**Second player:** sign in a second user on the PS5 (a guest will do) and turn on their
+DualSense. It plays as player 2 in split screen.
+
 ## Settings
 
 Open **Driver Details → Settings** for GRAPHICS, HACKS, DEBUG and LANGUAGE.
